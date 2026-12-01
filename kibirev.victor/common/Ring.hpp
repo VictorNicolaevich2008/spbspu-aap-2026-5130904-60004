@@ -1,19 +1,20 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef RING_HPP
+#define RING_HPP
 #include "shape.hpp"
 namespace kibirev
 {
-  class Rectangle: public Shape
+  class Ring: public Shape
   {
   private:
-    double width_, height_;
+    double rad_in_, rad_out_;
   public:
-    Rectangle(double, double, point_t);
+    Ring(double r1, double r2, point_t c);
     double getArea() override;
     rectangle_t getFrameRect() override;
     void move(double x, double y) override;
-    void move(point_t cent_2) override;
+    void move(point_t c_new) override;
     void scale(double k) override;
+    Shape* clone() const override;
   };
 }
 #endif

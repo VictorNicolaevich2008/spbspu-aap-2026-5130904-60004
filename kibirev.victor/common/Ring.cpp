@@ -40,4 +40,8 @@ namespace kibirev
     rad_in_ *= k;
     rad_out_ *= k;
   }
+  Shape* Ring::clone() const
+    {
+        return new Ring(*this);
+    }
 }

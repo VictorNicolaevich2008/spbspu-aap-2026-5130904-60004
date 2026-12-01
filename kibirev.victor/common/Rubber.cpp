@@ -48,4 +48,8 @@ namespace kibirev
     rad_in_ *= k;
     rad_out_ *= k;
   }
+    Shape* Rubber::clone() const
+    {
+        return new Rubber(*this);
+    }
 }

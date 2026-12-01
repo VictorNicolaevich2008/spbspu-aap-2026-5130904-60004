@@ -1,9 +1,9 @@
-#include "shape.hpp"
+#include "../common/shape.hpp"
 #include <iostream>
 #include <cmath>
-#include "Rectangle.hpp"
-#include "Ring.hpp"
-#include "Rubber.hpp"
+#include "../common/Rectangle.hpp"
+#include "../common/Ring.hpp"
+#include "../common/Rubber.hpp"
 #include <algorithm>
 namespace kibirev
 {

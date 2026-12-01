@@ -17,8 +17,8 @@ namespace kibirev
     virtual void scale(double) = 0;
     virtual ~Shape() = default;
     friend void isotropPoint(Shape** shapes, point_t p, double k, size_t len);
-
     point_t center = {0, 0};
-  };
+    virtual Shape* clone() const;
+    };
 }
 #endif
