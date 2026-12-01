@@ -1,11 +1,8 @@
 #include <cstdio>
 #include <iostream>
 #include <new>
-
-namespace pluzhnik
-{
-  int countLocalMinima(const int *matrix, int rows, int cols);
-}
+#include "array_read.hpp"
+#include "minimums.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -16,7 +13,8 @@ int main(int argc, char *argv[])
   }
 
   int mode = 0;
-  if (std::sscanf(argv[1], "%d", &mode) != 1 || (mode != 1 && mode != 2))
+  char extra = '\0';
+  if (std::sscanf(argv[1], "%d%c", &mode, &extra) != 1 || (mode != 1 && mode != 2))
   {
     std::cerr << "Error: mode" << std::endl;
     return 2;
@@ -55,13 +53,10 @@ int main(int argc, char *argv[])
     }
     int static_buffer[max_static_size];
 
-    for (int i = 0; i < total_elements; ++i)
+    if (!pluzhnik::readMatrix(std::cin, static_buffer, total_elements))
     {
-      if (!(std::cin >> static_buffer[i]))
-      {
-        std::cerr << "Error: input data" << std::endl;
-        return 2;
-      }
+      std::cerr << "Error: input data" << std::endl;
+      return 2;
     }
 
     result = pluzhnik::countLocalMinima(static_buffer, rows, cols);
@@ -75,14 +70,11 @@ int main(int argc, char *argv[])
       return 2;
     }
 
-    for (int i = 0; i < total_elements; ++i)
+    if (!pluzhnik::readMatrix(std::cin, dynamic_buffer, total_elements))
     {
-      if (!(std::cin >> dynamic_buffer[i]))
-      {
-        std::cerr << "Error: data" << std::endl;
-        delete[] dynamic_buffer;
-        return 2;
-      }
+      std::cerr << "Error: data" << std::endl;
+      delete[] dynamic_buffer;
+      return 2;
     }
 
     result = pluzhnik::countLocalMinima(dynamic_buffer, rows, cols);
@@ -93,31 +85,3 @@ int main(int argc, char *argv[])
 
   return 0;
 }
-
-namespace pluzhnik
-{
-  int countLocalMinima(const int *matrix, int rows, int cols)
-  {
-    int count = 0;
-    for (int i = 1; i < rows - 1; ++i)
-    {
-      for (int j = 1; j < cols - 1; ++j)
-      {
-        const int number = matrix[i * cols + j];
-
-        const int top = matrix[(i - 1) * cols + j];
-        const int under = matrix[(i + 1) * cols + j];
-        const int left = matrix[i * cols + (j - 1)];
-        const int right = matrix[i * cols + (j + 1)];
-
-        if (number < top && number < under && number < left && number < right)
-        {
-          count++;
-        }
-      }
-    }
-
-    return count;
-  }
-}
-

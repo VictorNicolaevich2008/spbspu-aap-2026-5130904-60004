@@ -1,51 +1,29 @@
 #include <exception>
 #include <iostream>
 #include <stdexcept>
-
-namespace yapparov
-{
-  int func();
-}
+#include "MinCounter.hpp"
 
 int main()
 {
   try
   {
-    const int result = yapparov::func();
-    std::cout << result << "\n";
-    return 0;
-  }
-  catch (const std::exception &e)
-  {
-    std::cerr << e.what() << '\n';
-    return 1;
-  }
-}
-
-namespace yapparov
-{
-  int func()
-  {
+    yapparov::MinCounter c;
+    yapparov::ISeqProperty& prop = c;
     int x = 0;
-    int min = 0;
-    int count = 0;
-
     while (std::cin >> x)
     {
       if (x == 0)
       {
-        return count;
+        std::cout << prop() << '\n';
+        return 0;
       }
-      if (count == 0 || x < min)
-      {
-        min = x;
-        count = 1;
-      }
-      else if (x == min)
-      {
-        ++count;
-      }
+      prop(x);
     }
     throw std::invalid_argument("invalid x");
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << e.what() << '\n';
+    return 1;
   }
 }
