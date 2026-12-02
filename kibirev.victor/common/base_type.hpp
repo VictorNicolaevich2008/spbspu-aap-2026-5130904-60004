@@ -19,7 +19,11 @@ namespace kibirev
   };
   struct rectangle_t
   {
-    rectangle_t(point_t po, double widt, double heigh): width(widt), height(heigh), pos(po) {}
+    rectangle_t(point_t po, double widt, double heigh):
+      width(widt),
+      height(heigh),
+      pos(po)
+    {}
     double width, height;
     point_t pos;
     friend std::ostream &operator<<(std::ostream &out, rectangle_t &el)

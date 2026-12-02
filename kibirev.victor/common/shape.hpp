@@ -8,7 +8,9 @@ namespace kibirev
   class Shape
   {
   public:
-    Shape(point_t cen): center(cen) {};
+    Shape(point_t cen):
+      center(cen)
+    {};
     virtual double getArea() = 0;
     virtual rectangle_t getFrameRect() = 0;
     virtual void move(double, double) = 0;
