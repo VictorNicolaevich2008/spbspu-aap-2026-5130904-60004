@@ -15,6 +15,7 @@ namespace kibirev
     void move(double x, double y) override;
     void move(point_t cn) override;
     void scale(double k) override;
+    Shape *clone() const override;
   };
 }
 #endif

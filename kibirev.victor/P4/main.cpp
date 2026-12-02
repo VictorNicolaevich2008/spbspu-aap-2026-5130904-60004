@@ -1,71 +1,27 @@
+#include "String.hpp"
 #include <iostream>
-#include <new>
-namespace kibirev
-{
-  std::istream &readstr(std::istream &input, char *&string, size_t &len);
-  int hasSam(const char *str1, const char *str2, size_t len1, size_t len2);
-}
+#include <stdexcept>
 int main()
 {
-  char *str1 = nullptr;
-  const char *const str2 = "hello";
-  const size_t len2 = sizeof(str2) - 1;
   try
   {
-    str1 = new char[1]{'\0'};
-    size_t len1 = 0;
-    kibirev::readstr(std::cin, str1, len1);
-    if (len1 == 0)
+    std::cout << "Enter string:\n";
+    const kibirev::String st("hello");
+    kibirev::String b;
+    if (!(std::cin >> b))
     {
-      std::cerr << "Empty string\n";
-      delete[] str1;
-      return 2;
+      throw std::invalid_argument("No input\n");
     }
-    const int res = kibirev::hasSam(str1, str2, len1, len2);
-
-    std::cout << res << '\n';
-    delete[] str1;
-    return 0;
+    std::cout << (st == b);
   }
-  catch (const std::bad_alloc &e)
+  catch (const std::out_of_range &e)
   {
     std::cerr << e.what() << '\n';
-    delete[] str1;
     return 1;
   }
-}
-
-std::istream &kibirev::readstr(std::istream &input, char *&string, size_t &len)
-{
-  size_t i = 0;
-  char c = 0;
-  while (input.get(c) && c != '\n')
+  catch (const std::invalid_argument &e)
   {
-    i++;
-    char *const dop = new char[i + 1];
-    for (size_t j = 0; j < i - 1; j++)
-    {
-      dop[j] = string[j];
-    }
-    dop[i - 1] = c;
-    dop[i] = '\0';
-    delete[] string;
-    string = dop;
+    std::cerr << e.what() << '\n';
+    return 2;
   }
-  len = i;
-  return input;
-}
-int kibirev::hasSam(const char *str1, const char *str2, size_t len1, size_t len2)
-{
-  for (size_t i = 0; i < len1; i++)
-  {
-    for (size_t j = 0; j < len2; j++)
-    {
-      if (str1[i] == str2[j])
-      {
-        return 1;
-      }
-    }
-  }
-  return 0;
 }

@@ -6,12 +6,12 @@ namespace kibirev
   struct point_t
   {
     double x, y;
-    friend std::istream& operator>>(std::istream& input, point_t& p)
+    friend std::istream &operator>>(std::istream &input, point_t &p)
     {
       input >> p.x >> p.y;
       return input;
     }
-    friend std::ostream& operator<<(std::ostream& out, point_t& el)
+    friend std::ostream &operator<<(std::ostream &out, point_t &el)
     {
       out << el.x << " " << el.y << "\n";
       return out;
@@ -26,7 +26,7 @@ namespace kibirev
     {}
     double width, height;
     point_t pos;
-    friend std::ostream& operator<<(std::ostream& out, rectangle_t& el)
+    friend std::ostream &operator<<(std::ostream &out, rectangle_t &el)
     {
       out << el.pos << " " << el.width << " " << el.height << "\n";
       return out;
