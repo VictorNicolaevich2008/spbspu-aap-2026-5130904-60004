@@ -5,24 +5,24 @@ using namespace kibirev;
 
 CompositeShape::CompositeShape()
 {
-  array_ = new Shape*[0];
+  array_ = new Shape *[0];
   len_ = 0;
 }
 
-CompositeShape::CompositeShape(const CompositeShape& other)
+CompositeShape::CompositeShape(const CompositeShape &other)
 {
   len_ = other.len_;
-  array_ = new Shape*[len_];
+  array_ = new Shape *[len_];
   for (size_t i = 0; i < len_; i++)
   {
     array_[i] = other.array_[i]->clone();
   }
 }
 
-CompositeShape& CompositeShape::operator=(const CompositeShape& other)
+CompositeShape &CompositeShape::operator=(const CompositeShape &other)
 {
-  size_t tmplen = other.len_;
-  Shape** arrtmp = new Shape*[tmplen];
+  const size_t tmplen = other.len_;
+  Shape **const arrtmp = new Shape *[tmplen];
   for (size_t i = 0; i < other.len_; i++)
   {
     arrtmp[i] = other.array_[i]->clone();
@@ -37,13 +37,13 @@ CompositeShape& CompositeShape::operator=(const CompositeShape& other)
   return *this;
 }
 
-CompositeShape::CompositeShape(CompositeShape&& other)
+CompositeShape::CompositeShape(CompositeShape &&other)
 {
   std::swap(len_, other.len_);
   std::swap(array_, other.array_);
 }
 
-CompositeShape& CompositeShape::operator=(CompositeShape&& other)
+CompositeShape &CompositeShape::operator=(CompositeShape &&other)
 {
   if (&other == this)
   {
@@ -61,10 +61,10 @@ CompositeShape& CompositeShape::operator=(CompositeShape&& other)
   return *this;
 }
 
-void CompositeShape::append(const Shape& other)
+void CompositeShape::append(const Shape &other)
 {
-  Shape* copy = other.clone();
-  Shape** arrtmp = new Shape*[len_ + 1];
+  Shape *const copy = other.clone();
+  Shape **const arrtmp = new Shape *[len_ + 1];
   for (size_t i = 0; i < len_; i++)
   {
     arrtmp[i] = array_[i];
@@ -75,10 +75,10 @@ void CompositeShape::append(const Shape& other)
   len_ = len_ + 1;
 }
 
-void CompositeShape::preappend(const Shape& other)
+void CompositeShape::preappend(const Shape &other)
 {
-  Shape* copy = other.clone();
-  Shape** arrtmp = new Shape*[len_ + 1];
+  Shape *const copy = other.clone();
+  Shape **const arrtmp = new Shape *[len_ + 1];
   for (size_t i = 0; i < len_; i++)
   {
     arrtmp[i + 1] = array_[i];
@@ -89,14 +89,14 @@ void CompositeShape::preappend(const Shape& other)
   len_ = len_ + 1;
 }
 
-void CompositeShape::add(size_t pos, const Shape& other)
+void CompositeShape::add(size_t pos, const Shape &other)
 {
   if (pos > len_)
   {
     throw std::out_of_range("Out of range for add\n");
   }
-  Shape* copy = other.clone();
-  Shape** arrtmp = new Shape*[len_ + 1];
+  Shape *const copy = other.clone();
+  Shape **const arrtmp = new Shape *[len_ + 1];
   for (size_t i = 0; i < pos; i++)
   {
     arrtmp[i] = array_[i];
@@ -110,7 +110,7 @@ void CompositeShape::add(size_t pos, const Shape& other)
   array_ = arrtmp;
   len_ = len_ + 1;
 }
-Shape& CompositeShape::last() const
+Shape &CompositeShape::last() const
 {
   if (len_ == 0)
   {
@@ -118,7 +118,7 @@ Shape& CompositeShape::last() const
   }
   return *array_[len_ - 1];
 }
-Shape& CompositeShape::first() const
+Shape &CompositeShape::first() const
 {
   if (len_ == 0)
   {
@@ -126,12 +126,12 @@ Shape& CompositeShape::first() const
   }
   return *array_[0];
 }
-Shape*& CompositeShape::get(size_t pos)
+Shape *&CompositeShape::get(size_t pos)
 {
   return array_[pos];
 }
 
-Shape*& CompositeShape::at(size_t pos)
+Shape *&CompositeShape::at(size_t pos)
 {
   if (pos >= len_)
   {
@@ -146,7 +146,7 @@ void CompositeShape::remove(size_t pos)
   {
     throw std::out_of_range("Out of range for remove\n");
   }
-  Shape** arrtmp = new Shape*[len_ - 1];
+  Shape **const arrtmp = new Shape *[len_ - 1];
   for (size_t i = 0; i < pos; i++)
   {
     arrtmp[i] = array_[i];
@@ -186,11 +186,11 @@ void CompositeShape::clear()
   array_ = nullptr;
   len_ = 0;
 }
-size_t CompositeShape::size()
+size_t CompositeShape::size() const
 {
   return len_;
 }
-bool CompositeShape::empty()
+bool CompositeShape::empty() const
 {
   return size() == 0;
 }

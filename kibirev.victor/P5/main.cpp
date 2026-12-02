@@ -4,6 +4,7 @@
 #include "../common/Rectangle.hpp"
 #include "../common/Ring.hpp"
 #include "../common/Rubber.hpp"
+#include "../common/base_type.hpp"
 #include <algorithm>
 namespace kibirev
 {
